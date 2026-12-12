@@ -1,0 +1,87 @@
+# C Toolkit for Visual Studio Code
+
+임베디드 C 작업을 위한 VS Code 확장입니다. **MISRA C 규칙 검사**, **관계 창(누가 부르는지 · 무엇을 부르는지)**, **색 테마 11개**, **글꼴·보기 설정**이 하나에 들어 있습니다.
+
+> **라이선스 번호가 있어야 쓸 수 있습니다.** 번호는 저작권자에게서 받습니다. 번호 없이도 색 테마와 파일 아이콘은 됩니다.
+
+![C Toolkit 화면: 클래식 (밝은) 테마. 함수 · 전역 변수 · enum 값 · 타입마다 다른 색, 아래 상태 표시줄에 검사(방패)와 탐색](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/toolkit-c-light.png)
+
+| 들어 있는 것 | 처음 쓰는 법 |
+|---|---|
+| **규칙 검사** — MISRA C (2004 · 2012 · 2023 · 2025), CERT C, CWE | C 파일을 열면 바로 검사. 상태 표시줄의 방패 아이콘으로 검사 기준 고르기 |
+| **코드 탐색** — 관계 창, 호출 그림, 값의 출처, 스택 사용량, 책갈피 | C 파일에서 `Ctrl+Alt+R` |
+| **색 테마 11개 + 파일 아이콘** — C 의 함수 · enum 값 · 전역 변수까지 색 | `Ctrl+K Ctrl+T` |
+| **글꼴·보기 설정** — 글씨체 · 크기 · 간격 · 굵게 · 커서 · 추천 조합 | 명령 팔레트 → **C Toolkit: 글꼴·보기 설정 고르기** |
+
+두 기능 모두 `depend.inc`(-D define, -I include 폴더) 기준으로 **실제로 컴파일되는 코드만** 봅니다. 안 쓰는 `#if` 구간은 파일을 열자마자 흐리게 보입니다. **코드는 PC 밖으로 나가지 않습니다** (검사와 분석은 모두 이 PC 의 VS Code 안에서 합니다).
+
+## 라이선스 번호 넣기 (처음 한 번)
+
+1. C 파일을 열면 아래 상태 표시줄에 **🔒 C Toolkit** 이 보이고, "라이선스 번호를 넣어야 …" 알림이 나옵니다.
+2. **번호 넣기** (또는 자물쇠, 또는 명령 팔레트 → **C Toolkit: 라이선스 번호 넣기**) → 번호 입력 → Enter. 띄어쓰기 · `-` · 대소문자는 상관없습니다.
+3. 맞으면 다시 불러오지 않아도 바로 모든 기능이 켜집니다. 이 PC 에서는 한 번만 넣으면 되고, 업데이트해도 그대로입니다.
+
+| 잠겨 있을 때 | 번호 넣기 |
+|---|---|
+| ![번호를 넣기 전: 상태 표시줄에 자물쇠, 오른쪽 아래에 번호 넣기 알림](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/toolkit-license-locked.png) | ![라이선스 번호 입력 창 (틀렸을 때)](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/toolkit-license-box.png) |
+
+- PC 를 넘겨줄 때: 명령 팔레트 → **C Toolkit: 라이선스 번호 지우기 (이 PC)**
+- 여러 PC 에 미리 넣어 두려면 환경 변수 `C_TOOLKIT_LICENSE` 에 번호를 넣어도 됩니다.
+
+## 규칙 검사
+
+- MISRA C:2004 · 2012 · 2023 · 2025, CERT C, CWE 중에서 검사 기준을 고릅니다. 고르기만 하면 되는 기준 파일도 들어 있습니다.
+- 입력하는 동안 바로 밑줄로 알려 주고, 마우스를 올리면 왜 문제인지 · 어떻게 고치는지 보여 줍니다.
+- 이 줄 · 이 파일만 예외로 두기, 사내 규칙 추가, HTML · CSV · SARIF · JSON 리포트.
+
+| 밑줄 | 마우스 설명 |
+|---|---|
+| ![검사 결과 밑줄](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/03-squiggles.png) | ![규칙 설명과 고치는 법](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/04-hover.png) |
+
+## 코드 탐색
+
+- **관계 창**: 커서에 있는 함수를 누가 부르는지 · 무엇을 부르는지, 전역 변수와 구조체 멤버를 어디서 읽고 쓰는지.
+- **그림**: 호출 관계를 상자와 화살표로 (SVG · PNG 저장), 호출 순서 그림, 상태 전이도.
+- 값의 출처, 이 줄이 실행되는 조건, 스택 사용량, 매크로 펼침, 변경 영향, 안 쓰는 코드, 책갈피 + 메모.
+
+| 호출 그림 | 함수 정보 카드 |
+|---|---|
+| ![호출 관계 그림](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/05-graph.png) | ![함수에 마우스를 올리면 나오는 카드](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/06-hover-card.png) |
+
+## 색 테마와 파일 아이콘
+
+| 테마 | 바탕 |
+|---|---|
+| **C Toolkit 클래식 (밝은)** — 진한 파랑 예약어 · 파랑 함수 · 진한 빨강 문자열 · 진한 초록 주석 | 흰색 |
+| C Toolkit 흰 W-03 / W-21 / W-29 / W-32 / W-35 / W-38 / W-42 | 흰색 |
+| C Toolkit 검정 K-24 / K-26 / K-50 | 검정 (`#1f1f1f`) |
+
+- 함수 · 예약어 · 전역 변수 · 타입 · 문자열 · 숫자 · 매크로 · enum 값 · 매개변수가 모두 다른 색입니다. C 의 이름 색은 C Toolkit 의 색인이 알려 줍니다.
+- C · Python · BAT · PowerShell · XML(.xdm) · Makefile 이 같은 색 규칙을 씁니다. 파일 아이콘: 명령 팔레트 → "파일 아이콘 테마" → **C Toolkit 파일 아이콘**.
+
+![흰 7개, 검정 3개 테마로 같은 C 파일을 연 화면](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/toolkit-themes.png)
+
+| 안 쓰는 #if 흐리게 | XML(.xdm) |
+|---|---|
+| ![안 쓰는 #if 구간이 흐리게](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/toolkit-dim-light.png) | ![XML 설정 파일 색](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/toolkit-xdm-light.png) |
+
+## 글꼴·보기 설정
+
+명령 팔레트 → **C Toolkit: 글꼴·보기 설정 고르기**. 처음에는 모두 VS Code 기본 그대로이고, 위아래로 옮기면 바로 보입니다 (Esc 로 되돌리기).
+
+- 추천 조합: 한글 주석이 많을 때 · 오래 봐도 편하게 · 한 화면에 많이 · 발표·회의 화면 · 기호 합자 · 공백·탭 확인 · 클래식 · VS Code 기본으로
+- 글씨체 13 · 글자 크기 · 자간 · 줄 간격 · 굵게 · 주석 기울임 · 기호 합자 · 공백/탭 보이기 · 커서 모양
+- 설치되지 않은 글꼴을 고르면 내려받는 곳을 열어 줍니다.
+
+| 처음 목록 | 추천 조합 |
+|---|---|
+| ![글꼴·보기 설정 첫 목록](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/toolkit-look-menu.png) | ![추천 조합을 고르는 동안 바로 보이는 모습](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/toolkit-look-preset.png) |
+
+## 켜고 끄기
+
+설정에서 "C Toolkit" 을 검색합니다. `cToolkit.checker.enabled` (규칙 검사), `cToolkit.navigator.enabled` (코드 탐색) — 창을 다시 불러오면 적용됩니다.
+
+## 상표 · 라이선스
+
+- MISRA 는 The MISRA Consortium Limited 의 등록 상표입니다. C Toolkit 은 MISRA 에서 인증받거나 승인받은 제품이 아니며, 규칙 설명은 원문이 아니라 직접 쓴 요약입니다. 인증용 보고서는 인증받은 정식 검사 도구로 만드세요.
+- 사용 조건: [LICENSE](https://github.com/parkchaewoo/c-toolkit-vscode/blob/main/LICENSE.txt) — 라이선스 번호를 받은 사람만 쓸 수 있습니다.

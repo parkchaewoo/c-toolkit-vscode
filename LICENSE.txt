@@ -1,0 +1,19 @@
+C Toolkit for Visual Studio Code — 사용 조건 (License)
+
+Copyright (c) 2026 C Toolkit 저작권자. 모든 권리 보유 (All rights reserved).
+
+1. 이 소프트웨어는 저작권자에게서 라이선스 번호를 정당하게 받은 사람만 사용할 수 있습니다.
+2. 라이선스 번호를 받지 않은 사람에게 알려 주거나, 번호 확인(잠금)을 피하거나 고치는 것을 허락하지 않습니다.
+3. 저작권자의 허락 없이 이 소프트웨어를 고치거나, 다시 나눠 주거나, 팔 수 없습니다.
+4. 이 소프트웨어는 "있는 그대로" 제공되며 어떤 보증도 하지 않습니다. 사용으로 생긴 손해에 대해 저작권자는
+   책임지지 않습니다.
+5. 검사 결과는 코딩할 때 참고하는 용도입니다. 인증용 보고서는 인증받은 정식 검사 도구로 만드세요.
+6. MISRA 는 The MISRA Consortium Limited 의 등록 상표입니다. 이 소프트웨어는 MISRA 의 인증이나 승인을
+   받지 않았고, 규칙 설명은 원문이 아니라 직접 쓴 요약입니다.
+7. 설치 묶음(zip)에 함께 들어 있는 글꼴은 각 글꼴 폴더의 라이선스(SIL Open Font License 1.1,
+   Ubuntu Font Licence 1.0)를 따르며, 이 조건이 적용되지 않습니다.
+
+English summary: proprietary software, all rights reserved. Only people who received a license number
+from the copyright holder may use it. Do not share the number, bypass the license check, modify,
+redistribute or sell the software. Provided "as is", without warranty of any kind. MISRA is a registered
+trademark of The MISRA Consortium Limited; this software is not certified or endorsed by MISRA.
