@@ -9,7 +9,7 @@
 | 들어 있는 것 | 처음 쓰는 법 |
 |---|---|
 | **규칙 검사** — MISRA C (2004 · 2012 · 2023 · 2025), CERT C, CWE | C 파일을 열면 바로 검사. 상태 표시줄의 방패 아이콘으로 검사 기준 고르기 |
-| **코드 탐색** — 관계 창, 호출 그림, 블록 모델 · UML 모델, 값의 출처, 스택 사용량, 책갈피 | C 파일에서 `Ctrl+Alt+R` |
+| **코드 탐색** — 관계 창, 호출 그림, 블록 모델 · UML 모델, RTE 연결(ARXML), 값의 출처, 스택 사용량, 책갈피 | C 파일에서 `Ctrl+Alt+R` |
 | **색 테마 15개 (어두운 7 · 밝은 8) + 파일 아이콘** — C 의 함수 · enum 값 · 전역/지역 변수 · 매개변수 · 구조체 멤버까지 색 | `Ctrl+K Ctrl+T` |
 | **글꼴·보기 설정** — 글씨체 · 크기 · 간격 · 굵게 · 커서 · 추천 조합 | 명령 팔레트 → **C Toolkit: 글꼴·보기 설정 고르기** |
 
@@ -62,6 +62,7 @@ zip 으로 설치한 예전 C Toolkit(1.2.0 이하)이 있으면, 책갈피와 �
 - 호출 순서 그림이 커서를 따라가고, 그림 내보내기에 **XMI (UML 2.1)**.
 - **블록 모델**: 함수를 블록과 선으로 — 왼쪽 입력, 오른쪽 출력, 문장마다 블록(종류 · 읽기 · 쓰기), 조건은 참 / 거짓 칸, 값이 어디서 와서 어디로 가는지 이어 주는 선. 마우스를 올리면 그 블록의 선만 켜지고, 함수 호출을 두 번 누르면 그 함수 안으로. 색은 VS Code 테마를 따릅니다.
 - **UML 모델**: 폴더 · 파일 · 함수 · 자료형을 UML 모델로 읽어 상세 설계 쪽(인터페이스 그림 · 표, 동작 흐름, 호출 순서)으로 보여 주고, 브라우저로 보는 HTML 과 **XMI 2.1** 로 내보냅니다.
+- **RTE 연결 (ARXML)**: `Rte_Write_…` · `Rte_Read_…` · `Rte_Call_…` · `Rte_CData_…` 가 어디서 어디로 연결되는지 — 컴포지션의 커넥터를 따라 상대 SWC, 상대편 코드, 실행되는 러너블, 버스 신호까지. 보정 파라미터(`Rte_CData`) · 러너블 사이 변수(`Rte_IrvRead` / `IrvWrite`) · 인스턴스 메모리(`Rte_Pim`)는 쓰는 러너블 → 읽는 러너블. 마우스 · Ctrl+클릭 · 관계 창 · 연결 그림 · 정의 미리보기 옆 RTE 연결 창(커서를 따라감). ARXML 은 depend.inc 처럼 한 번 정해 두면 됩니다.
 - **코드 옆 안내를 색으로 구분**: 정보(값 · union 크기 · 빠진 enum case · 실행 조건)는 파란 상자, 코딩 룰 위반은 주황(오류는 빨강) 상자. enum 상수 표.
 - **함수 상세 설계 문서**: 함수마다 표와 구현 흐름도를 Markdown · CSV · **UML 2.1 XMI**(활동 다이어그램)로.
 - 값의 출처, 이 줄이 실행되는 조건, 스택 사용량, 매크로 펼침, 변경 영향, 안 쓰는 코드, 책갈피 + 메모.
@@ -73,6 +74,10 @@ zip 으로 설치한 예전 C Toolkit(1.2.0 이하)이 있으면, 책갈피와 �
 | 블록 모델 | UML 모델 |
 |---|---|
 | ![블록 모델: 입력 · 블록 · 갈래 · 출력과 값 선](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/07-block-model.png) | ![UML 모델: 모델 나무와 상세 설계 쪽](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/08-uml-model.png) |
+
+| RTE 연결 그림 (러너블) | 정의 미리보기 옆 RTE 연결 창 |
+|---|---|
+| ![RTE 연결 그림: 왼쪽 보내는 곳, 가운데 러너블, 오른쪽 받는 곳](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/09-rte-connections.png) | ![아래 패널의 RTE 연결 창: 쓰는 러너블 → 러너블 사이 변수 → 읽는 러너블](https://raw.githubusercontent.com/parkchaewoo/c-toolkit-vscode/main/images/10-rte-panel.png) |
 
 ## 색 테마와 파일 아이콘
 
